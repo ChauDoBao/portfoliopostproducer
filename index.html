@@ -12,6 +12,474 @@
   html {
     cursor: url('/mobile/cursor.png'), auto;
   }
+
+  /* ===== Featured Works Section (Scoped) ===== */
+  .featured-works {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px 72px;
+    box-sizing: border-box;
+  }
+  .featured-works {
+    --fw-text-primary: #ffffff;
+    --fw-text-secondary: #d4d4d4;
+    --fw-text-muted: #9a9a9a;
+  }
+
+  /* Level 1: Primary */
+  .featured-works__header h2,
+  .featured-works__group-header h3,
+  .work-card,
+  .work-card__title {
+    color: var(--fw-text-primary);
+    opacity: 1;
+  }
+
+  /* Level 2: Secondary */
+  .featured-works__subtitle,
+  .work-card__label,
+  .work-card__role {
+    color: var(--fw-text-secondary);
+    opacity: 1;
+  }
+
+  /* Level 3: Muted */
+  .featured-works__count,
+  .work-card__source {
+    color: var(--fw-text-muted);
+    opacity: 1;
+  }
+
+  .featured-works__header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .featured-works__header h2 {
+    margin-bottom: 8px;
+  }
+  .featured-works__header p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+
+  .featured-works__group {
+    margin-bottom: 44px;
+  }
+
+  .featured-works__group:last-child {
+    margin-bottom: 0;
+  }
+
+  .featured-works__group-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+
+  .featured-works__group-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .featured-works__count {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* Carousel wrapper & track */
+  .carousel-wrapper {
+    position: relative;
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 6px 2px 12px;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+
+  /* Card sizing: shows ~3 full cards + a peek of the 4th on desktop */
+  .work-card {
+    flex: 0 0 31%;
+    min-width: 260px;
+    max-width: 340px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .work-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .work-card__label {
+    padding: 8px 14px 6px;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  .work-card__thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  }
+
+  .work-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .work-card:hover .work-card__thumb img {
+    transform: scale(1.04);
+  }
+
+  .work-card__play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.2);
+    transition: background 0.25s ease;
+  }
+
+  .work-card:hover .work-card__play {
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  .work-card__play-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .work-card__play-icon svg {
+    width: 14px;
+    height: 14px;
+    fill: #ffffff;
+    margin-left: 2px;
+  }
+
+  .work-card__thumb--reel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(193, 53, 132, 0.28), rgba(64, 93, 230, 0.22));
+  }
+
+  .work-card__thumb--reel svg {
+    width: 28px;
+    height: 28px;
+    fill: rgba(255, 255, 255, 0.9);
+  }
+
+  .work-card__thumb--reel span {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .work-card__body {
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .work-card__title {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .work-card__source {
+    margin: 0;
+    font-size: 0.74rem;
+    opacity: 0.52;
+  }
+
+  .work-card__role {
+    margin: 4px 0 0;
+    font-size: 0.79rem;
+    line-height: 1.4;
+    opacity: 0.82;
+  }
+
+  /* Floating circular LinkedIn-style arrow buttons */
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    padding: 0;            /* prevents global button padding from hiding the SVG */
+    margin: 0;             /* prevents global button margin from shifting it down */
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: #ffffff;
+    color: #111111;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+  }
+
+  .carousel-btn svg {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+    display: block;
+    fill: none !important;
+    stroke: #111111 !important;   /* forces the dark chevron to show */
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    position: static;             /* prevents global svg rules from offsetting it */
+  }
+
+  .carousel-btn:hover {
+    background: #f2f2f2;
+    transform: translateY(-50%) scale(1.06);
+  }
+
+  .carousel-btn--prev {
+    left: -14px;
+  }
+
+  .carousel-btn--next {
+    right: -14px;
+  }
+
+  .carousel-btn.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+
+
+  @media (max-width: 768px) {
+    .featured-works {
+      padding: 32px 16px 56px;
+    }
+
+    .work-card {
+      flex: 0 0 80%;
+      min-width: 240px;
+    }
+
+    .carousel-btn--prev {
+      left: -6px;
+    }
+
+    .carousel-btn--next {
+      right: -6px;
+    }
+  }
+
+
+  .work-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .work-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  .work-card__thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  }
+
+  .work-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+  }
+
+  .work-card:hover .work-card__thumb img {
+    transform: scale(1.05);
+  }
+
+  .work-card__play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.28);
+    transition: background 0.3s ease;
+  }
+
+  .work-card:hover .work-card__play {
+    background: rgba(0, 0, 0, 0.12);
+  }
+
+  .work-card__play-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+
+  .work-card:hover .work-card__play-icon {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .work-card__play-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: #ffffff;
+    margin-left: 2px;
+  }
+
+  .work-card__thumb--reel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(193, 53, 132, 0.28), rgba(64, 93, 230, 0.22));
+  }
+
+  .work-card__thumb--reel svg {
+    width: 30px;
+    height: 30px;
+    fill: rgba(255, 255, 255, 0.9);
+  }
+
+  .work-card__thumb--reel span {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .work-card__body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .work-card__title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+  }
+
+  .work-card__role {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    opacity: 0.68;
+  }
+
+  .work-card__badge {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 3px 9px;
+    font-size: 0.66rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    opacity: 0.85;
+  }
+
+  @media (max-width: 640px) {
+    .featured-works {
+      padding: 32px 16px 64px;
+    }
+
+    .featured-works__grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 <body>
 
@@ -44,7 +512,7 @@
       <img src="desktop/home/axe4up.png" alt="Layer 8" class="axe axe4">
     </div>
     <div class="text-box">
-      <h2>ASPIRING POST-PRODUCER<br>BASED IN HANOI & SAIGON, VIETNAM</h2>
+      <h2>POST-PRODUCER & VFX ARTIST<br>BASED IN HANOI & SAIGON, VIETNAM</h2>
     </div>
   </section>
   <main>
@@ -65,6 +533,269 @@
 
     </section>
 
+    <!-- Featured Works Section -->
+    <section class="featured-works reveal-on-scroll">
+      <div class="featured-works__header">
+        <h2 class="reveal-on-scroll">FEATURED WORKS</h2>
+        <p>Selected commercial (TVC) and music video (MV) productions, ordered from latest to oldest.</p>
+      </div>
+
+      <!-- TVC Carousel -->
+      <div class="featured-works__group">
+        <div class="featured-works__group-header">
+          <h3>TVC</h3>
+          <span class="featured-works__count">07 Projects</span>
+        </div>
+
+        <div class="carousel-wrapper">
+          <button class="carousel-btn carousel-btn--prev is-hidden" type="button" aria-label="Previous TVC projects">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+
+          <div class="carousel-track">
+            <a href="https://www.youtube.com/watch?v=UL8eZbBUt1M" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/UL8eZbBUt1M/hqdefault.jpg" alt="TOPZONE IPHONE 18 TVC" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="TOPZONE IPHONE 18 TVC">TOPZONE IPHONE 18 TVC</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer Assistant</p>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=mEua8ayUJWA" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/mEua8ayUJWA/hqdefault.jpg" alt="TIKTOKSHOP MEGASALE 9.9" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="TIKTOKSHOP MEGASALE 9.9">TIKTOKSHOP MEGASALE 9.9</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer</p>
+              </div>
+            </a>
+
+            <a href="https://www.instagram.com/reels/DbqOXM1hQIp/" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb work-card__thumb--reel">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                <span>Instagram Reel</span>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="Bakes Saigon Mooncake TVC">Bakes Saigon Mooncake TVC</h4>
+                <p class="work-card__source">Instagram</p>
+                <p class="work-card__role">Role: Post Producer</p>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=8FPAK3wGPoM" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/8FPAK3wGPoM/hqdefault.jpg" alt="CLEARMEN ULTRA TVC" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="CLEARMEN ULTRA TVC">CLEARMEN ULTRA TVC</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer Assistant</p>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=cH27PNGwBew" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/cH27PNGwBew/hqdefault.jpg" alt="American Tourister CURIO TVC" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="American Tourister CURIO TVC">American Tourister CURIO TVC</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer</p>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=nVVtjJNWXJE" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/nVVtjJNWXJE/hqdefault.jpg" alt="HURA DELI CAKE TVC" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="HURA DELI CAKE TVC">HURA DELI CAKE TVC</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer Assistant</p>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=Wb3Rp8lD9yw" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/Wb3Rp8lD9yw/hqdefault.jpg" alt="GARENA LIÊN QUÂN NỮ QUEEN SHOWDOWN TRAILER" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="GARENA LIÊN QUÂN NỮ QUEEN SHOWDOWN TRAILER">GARENA LIÊN QUÂN NỮ QUEEN SHOWDOWN TRAILER</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer Assistant</p>
+              </div>
+            </a>
+          </div>
+
+          <button class="carousel-btn carousel-btn--next" type="button" aria-label="Next TVC projects">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- MV Carousel -->
+      <div class="featured-works__group">
+        <div class="featured-works__group-header">
+          <h3>MV</h3>
+          <span class="featured-works__count">11 Projects</span>
+        </div>
+
+        <div class="carousel-wrapper">
+          <button class="carousel-btn carousel-btn--prev is-hidden" type="button" aria-label="Previous MV projects">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+
+          <div class="carousel-track">
+            <a href="https://www.youtube.com/watch?v=C65loB3j7D0" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/C65loB3j7D0/hqdefault.jpg" alt="ORANGE DADOI Album Visualizer" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="ORANGE — DADOI Album Visualizer">ORANGE — DADOI Album Visualizer</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer, 3D Creative Asset Creator &amp; Animator, FX Simulation Artist</p>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=8c7Sri3oOCw" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/8c7Sri3oOCw/hqdefault.jpg" alt="ORANGE CGAY" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="ORANGE — CGAY">ORANGE — CGAY</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer Assistant</p>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=7NvkO3hrZk8" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/7NvkO3hrZk8/hqdefault.jpg" alt="DTR MV GÀ" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="DTR — MV GÀ">DTR — MV GÀ</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer</p>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=mVyC4sCHPAA" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/mVyC4sCHPAA/hqdefault.jpg" alt="CARA THÀNH TOÀN" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="CARA — THÀNH TOÀN">CARA — THÀNH TOÀN</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer</p>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=58fbzWxwDSc" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/58fbzWxwDSc/hqdefault.jpg" alt="Kevin Moon FREECHILD" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="Kevin Moon — FREECHILD">Kevin Moon — FREECHILD</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer Assistant</p>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=H0_3t2o1y48" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/H0_3t2o1y48/hqdefault.jpg" alt="Hoàng Thùy Linh &amp; VNeID CHU DU" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="Hoàng Thùy Linh &amp; VNeID — CHU DU">Hoàng Thùy Linh &amp; VNeID — CHU DU</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer</p>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=OLaYISTt65E" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/OLaYISTt65E/hqdefault.jpg" alt="HIEUTHUHAI ANDKD" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="HIEUTHUHAI — ANDKD">HIEUTHUHAI — ANDKD</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer Assistant</p>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=9jxfFE16QW8" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/9jxfFE16QW8/hqdefault.jpg" alt="HIEUTHUHAI LIVE SESSION" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="HIEUTHUHAI — LIVE SESSION">HIEUTHUHAI — LIVE SESSION</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer Assistant</p>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=tMOQ_lII7Ao" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/tMOQ_lII7Ao/hqdefault.jpg" alt="TÓC TIÊN người còn thương em không" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="TÓC TIÊN — người còn thương em không">TÓC TIÊN — người còn thương em không</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer Assistant</p>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=Df98G3edwyM" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/Df98G3edwyM/hqdefault.jpg" alt="Noo Phước Thịnh Cuộc Gọi Cuối + Gọi Cho Em" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="Noo Phước Thịnh — Cuộc Gọi Cuối + Gọi Cho Em">Noo Phước Thịnh — Cuộc Gọi Cuối + Gọi Cho Em</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer Assistant</p>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=CbObmynQ4WQ" target="_blank" rel="noopener noreferrer" class="work-card">
+              <div class="work-card__thumb">
+                <img src="https://img.youtube.com/vi/CbObmynQ4WQ/hqdefault.jpg" alt="m tú ft Liu Grace Nói Em Điên" loading="lazy">
+                <div class="work-card__play"><div class="work-card__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+              </div>
+              <div class="work-card__body">
+                <h4 class="work-card__title" title="m tú ft Liu Grace — Nói Em Điên">m tú ft Liu Grace — Nói Em Điên</h4>
+                <p class="work-card__source">YouTube</p>
+                <p class="work-card__role">Role: Post Producer, VFX Artist</p>
+              </div>
+            </a>
+          </div>
+
+          <button class="carousel-btn carousel-btn--next" type="button" aria-label="Next MV projects">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
 
      <section class="intro">
   <h2 class="reveal-on-scroll">TECHNICAL SHOWREEL</h2>
@@ -110,13 +841,13 @@
       <div class="rhythm-row">
         <div class="rhythm-media">
           <video autoplay loop muted playsinline>
-            <source src="research.mp4" type="video/mp4">
+            <source src="motion.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
         </div>
         <div class="rhythm-text">
-          <h3>VISUAL RESEARCH & COORDINATION</h3>
-          <p>Beyond technical tasks, I am passionate about researching new visual trends and solutions. I act as a proactive link between departments, synthesizing feedback from directors to ensure the final output meets the highest creative standards.</p>
+          <h3>KINETIC MOTION</h3>
+          <p>Editing isn't just cutting; it's feeling. I align motion graphics and VFX with the beat, ensuring the visuals hit as hard as the music.</p>
         </div>
       </div>
 
@@ -288,6 +1019,37 @@
       });
     }
   });
+
+    // Featured Works Carousel Arrows
+  document.querySelectorAll('.carousel-wrapper').forEach((wrapper) => {
+    const track = wrapper.querySelector('.carousel-track');
+    const prevBtn = wrapper.querySelector('.carousel-btn--prev');
+    const nextBtn = wrapper.querySelector('.carousel-btn--next');
+
+    function updateArrows() {
+      const maxScrollLeft = track.scrollWidth - track.clientWidth - 2;
+      prevBtn.classList.toggle('is-hidden', track.scrollLeft <= 2);
+      nextBtn.classList.toggle('is-hidden', track.scrollLeft >= maxScrollLeft);
+    }
+
+    function getScrollAmount() {
+      const card = track.querySelector('.work-card');
+      return card ? card.offsetWidth + 16 : 300;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      track.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', () => {
+      track.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+    });
+
+    track.addEventListener('scroll', updateArrows);
+    window.addEventListener('resize', updateArrows);
+    updateArrows();
+  });
+
 </script>
 
 
